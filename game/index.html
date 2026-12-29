@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Sheet — Curling</title>
+<meta name="description" content="Aurora Sheet: a complete offline curling game with draw weight, take-outs, sweeping, hammer and ends.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>AURORA SHEET</h1>
+        <p>curling under northern lights</p>
+      </div>
+    </div>
+    <div id="scoreboard" aria-label="Scoreboard"></div>
+    <div class="hud-actions">
+      <button id="modeBtn" class="chip" type="button" title="Switch between playing the AI and two players">VS AI</button>
+      <button id="soundBtn" class="chip" type="button" title="Toggle sound">SOUND ON</button>
+      <button id="helpBtn" class="chip" type="button" title="How to play">?</button>
+      <button id="newBtn" class="chip primary" type="button">NEW MATCH</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="rinkWrap">
+      <canvas id="rink" width="1180" height="620" aria-label="Curling sheet, seen from above"></canvas>
+      <div id="banner" hidden></div>
+      <div id="toast" hidden></div>
+    </section>
+
+    <aside id="panel">
+      <div id="turnCard">
+        <div id="turnDot"></div>
+        <div>
+          <div id="turnTitle">Your stone</div>
+          <div id="turnSub">Aim with the mouse, then throw.</div>
+        </div>
+        <div id="stonesLeft" aria-label="Stones remaining"></div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head"><label for="power">WEIGHT</label><span id="powerLabel">Draw</span></div>
+        <input id="power" type="range" min="18" max="100" step="0.5" value="64">
+        <div class="weight-scale"><span>guard</span><span>draw</span><span>take-out</span></div>
+        <div class="preset-row">
+          <button type="button" data-preset="guard">Guard</button>
+          <button type="button" data-preset="draw">Draw</button>
+          <button type="button" data-preset="hit">Take-out</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <div class="control-head"><span>TURN (CURL)</span><span id="curlLabel">In-turn →</span></div>
+        <div class="curl-row" role="group" aria-label="Curl direction">
+          <button type="button" data-curl="-1">← Out-turn</button>
+          <button type="button" data-curl="0">Straight</button>
+          <button type="button" data-curl="1" class="active">In-turn →</button>
+        </div>
+        <p class="hint">Aim wide of the house: the stone curls toward the turn as it slows.</p>
+      </div>
+
+      <button id="throwBtn" type="button">THROW STONE <span>Space</span></button>
+      <button id="sweepBtn" type="button" disabled>SWEEP! <span>hold S / mouse</span></button>
+      <div id="sweepMeter" aria-hidden="true"><div id="sweepFill"></div></div>
+
+      <div id="shotLog" aria-live="polite"></div>
+
+      <div class="keys">
+        <span><b>Mouse</b> aim</span><span><b>Wheel / ↑↓</b> weight</span>
+        <span><b>Q / E</b> turn</span><span><b>Space</b> throw</span><span><b>S</b> sweep</span>
+      </div>
+    </aside>
+  </main>
+
+  <div id="helpOverlay" hidden>
+    <div class="help-card">
+      <button id="helpClose" type="button" aria-label="Close help">×</button>
+      <h2>How to play</h2>
+      <p>Two teams slide eight stones each per end toward the <b>house</b> — the rings at the far end.
+      Only the team with the stone closest to the centre (the <b>button</b>) scores: one point for
+      every stone closer than the other team's best.</p>
+      <ul>
+        <li><b>Aim</b> with the mouse (or drag on the sheet). The dotted line previews the curl.</li>
+        <li><b>Weight</b> is how hard you throw: guard weight stops in front, draw weight reaches the house, take-out weight removes stones.</li>
+        <li><b>Turn</b> bends the stone sideways as it slows. Aim wide and let it curl in.</li>
+        <li><b>Sweep</b> (hold <b>S</b> or the mouse) while your stone slides: it travels farther and curls less. The brush trail shows where you swept.</li>
+        <li>Stones that stop before the hog line or leave the sheet are removed. The team that scores gives up the <b>hammer</b> (last stone) next end; a blank end keeps it.</li>
+      </ul>
+      <p>Four ends. Most points wins — a tie goes to an extra end.</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
