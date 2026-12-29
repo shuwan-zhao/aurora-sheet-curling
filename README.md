@@ -1,5 +1,11 @@
 # Aurora Sheet — Curling
 
+[![make.fun](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125)
+![rank](https://make.fun/badge/best-curling-game-20261228-2125/shuwan-zhao/aurora-sheet-curling/rank.svg)
+![reward](https://make.fun/badge/best-curling-game-20261228-2125/shuwan-zhao/aurora-sheet-curling/reward.svg)
+
+Entry for [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125) on make.fun.
+
 A complete, original curling game that plays offline in a desktop browser from its own
 static files. You are **Coral**, sliding stones against the **Gold** skip's AI (or a second
 player on the same sheet) over four ends, under a wash of northern lights on pebbled ice.
